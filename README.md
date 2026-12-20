@@ -1,0 +1,34 @@
+# Web de Emilio Mateo · Carpintería metálica
+
+Maqueta de una sola página (HTML, CSS y JavaScript, sin dependencias ni compilación).
+
+```
+index.html      página
+css/styles.css  estilos
+js/main.js      galería, visor, comparador antes/después y formulario
+img/            fotos (WebP)
+```
+
+Para verla en local:
+
+```bash
+python3 -m http.server 8000
+```
+
+## Pendiente antes de publicar
+
+- Nombre comercial y logo definitivos.
+- Teléfono, WhatsApp y correo reales (ahora: `600 000 000`, `info@ejemplo.es`).
+- Zona de trabajo (ahora: `[Tu ciudad]`), horario, años de experiencia y NIF.
+- Sustituir las fotos de ejemplo por fotos reales de trabajos, sobre todo de antes y después.
+- Opiniones reales de Google (las actuales son de ejemplo).
+- Conectar el formulario (Formspree o Netlify Forms): poner la URL en el `action` del formulario.
+- Mapa real de la zona.
+- Aviso legal, política de privacidad y política de cookies.
+- Quitar la franja naranja de «Maqueta».
+
+## Fotos de ejemplo
+
+Fotos de banco de imágenes de Freepik (licencia gratuita, requiere atribución), salvo
+`img/toldo.webp` e `img/toldo2.webp`, generadas con IA para la maqueta. Todas se
+sustituirán por fotos reales de los trabajos.

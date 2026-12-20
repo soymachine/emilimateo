@@ -32,3 +32,13 @@ python3 -m http.server 8000
 Fotos de banco de imágenes de Freepik (licencia gratuita, requiere atribución), salvo
 `img/toldo.webp` e `img/toldo2.webp`, generadas con IA para la maqueta. Todas se
 sustituirán por fotos reales de los trabajos.
+
+## Publicación (Firebase Hosting)
+
+Maqueta publicada en https://emiliomateo.web.app (proyecto de Firebase `emiliomateo`).
+La cabecera `X-Robots-Tag: noindex` evita que Google la indexe mientras sea una maqueta;
+hay que quitarla de `firebase.json` al publicar la versión definitiva.
+
+```bash
+firebase deploy --only hosting
+```

@@ -1,19 +1,16 @@
 // Emilio Mateo · interacciones de la web
 (() => {
-  // ---------- Antes / después ----------
-  document.querySelectorAll('[data-ba]').forEach((ba) => {
-    const range = ba.querySelector('.ba-range');
-    const set = () => ba.style.setProperty('--pos', range.value + '%');
-    range.addEventListener('input', set);
-    set();
-  });
-
   // ---------- Filtros de la galería ----------
   const items = [...document.querySelectorAll('.gallery li')];
   const buttons = [...document.querySelectorAll('.filters button')];
   const applyFilter = (cat) => {
-    buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === cat));
-    items.forEach((li) => { li.hidden = !(cat === 'todos' || li.dataset.cat === cat); });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+    items.forEach((li) => {
+      const show = cat === 'todos' || li.dataset.cat === cat;
+      li.hidden = !show;
+      li.classList.remove('is-shown');
+      if (show) { void li.offsetWidth; li.classList.add('is-shown'); }
+    });
   };
   buttons.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
   // Las tarjetas de servicios filtran la galería al pulsarlas
@@ -47,22 +44,42 @@
     if (e.key === 'ArrowRight') show(current + 1);
   });
 
-  // ---------- Aparición al hacer scroll ----------
-  const toReveal = document.querySelectorAll('.section-head, .service, .ba, .ba-copy, .why-photo, .why-list li, .reviews blockquote, .contact-form');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-    }), { threshold: 0.12 });
-    toReveal.forEach((el, i) => {
-      el.classList.add('reveal');
-      el.style.transitionDelay = (i % 3) * 80 + 'ms';
-      io.observe(el);
-    });
-  }
+  // ---------- Validación ----------
+  const check = (el) => {
+    const ok = el.checkValidity();
+    el.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  };
+  const validate = (form) => {
+    const fields = [...form.querySelectorAll('input:not(.hp):not([type=file]), select, textarea')];
+    const bad = fields.filter((el) => !check(el));
+    if (bad.length) bad[0].focus();
+    return bad.length === 0;
+  };
+  // Quita el error en cuanto el campo se corrige
+  document.addEventListener('input', (e) => {
+    if (e.target.getAttribute?.('aria-invalid') === 'true') check(e.target);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.getAttribute?.('aria-invalid') === 'true') check(e.target);
+  });
 
-  // ---------- Formulario ----------
+  // ---------- Presupuesto rápido (portada) ----------
+  // Pasa el trabajo y el teléfono al formulario completo y lleva hasta él.
+  const quick = document.getElementById('quick');
   const form = document.getElementById('form');
+  quick.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate(quick)) return;
+    form.tipo.value = quick.querySelector('#q-tipo').value;
+    form.telefono.value = quick.querySelector('#q-tel').value;
+    document.getElementById('contacto').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => form.nombre.focus({ preventScroll: true }), 500);
+  });
+
+  // ---------- Formulario completo ----------
   const status = form.querySelector('.form-status');
+  const submit = form.querySelector('[type=submit]');
   const fileInput = form.querySelector('#f-fotos');
   const fileList = form.querySelector('.file-list');
   fileInput.addEventListener('change', () => {
@@ -70,41 +87,41 @@
     fileList.textContent = n ? `${n} foto${n > 1 ? 's' : ''} seleccionada${n > 1 ? 's' : ''}` : '';
   });
 
+  const done = (msg) => {
+    status.className = 'form-status ok';
+    status.textContent = msg;
+    form.reset();
+    fileList.textContent = '';
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    let ok = true;
-    form.querySelectorAll('[required]').forEach((el) => {
-      const valid = el.checkValidity();
-      el.classList.toggle('is-invalid', !valid);
-      if (!valid) ok = false;
-    });
-    if (!ok) {
-      status.className = 'form-status err';
-      status.textContent = 'Revisa los campos marcados con * y acepta la política de privacidad.';
+    status.textContent = '';
+    if (!validate(form)) {
+      status.className = 'form-status err-msg';
+      status.textContent = 'Faltan datos: revisa los campos marcados en rojo.';
       return;
     }
     if (form._gotcha.value) return; // spam
 
     // MAQUETA: todavía no hay servicio de envío conectado.
-    // Al publicar, se pondrá en "action" la dirección de Formspree / Netlify Forms
-    // y se enviará con fetch(form.action, { method: 'POST', body: new FormData(form) }).
-    if (!form.action || form.getAttribute('action') === '#') {
-      status.className = 'form-status ok';
-      status.textContent = '✓ ¡Gracias! (Maqueta: el formulario todavía no envía mensajes de verdad.)';
-      form.reset();
-      fileList.textContent = '';
+    // Al publicar, se pondrá en "action" la dirección de Formspree / Netlify Forms.
+    if (form.getAttribute('action') === '#') {
+      done('Gracias. (Maqueta: el formulario todavía no envía mensajes de verdad.)');
       return;
     }
+    submit.setAttribute('aria-busy', 'true');
+    submit.textContent = 'Enviando…';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error();
-      status.className = 'form-status ok';
-      status.textContent = '✓ ¡Gracias! Te llamo lo antes posible.';
-      form.reset();
-      fileList.textContent = '';
+      done('Gracias. Te llamo lo antes posible.');
     } catch {
-      status.className = 'form-status err';
-      status.textContent = 'No se ha podido enviar. Llámame al 600 000 000.';
+      status.className = 'form-status err-msg';
+      status.textContent = 'No se ha podido enviar. Vuelve a intentarlo o llámame al 600 000 000.';
+    } finally {
+      submit.removeAttribute('aria-busy');
+      submit.textContent = 'Enviar solicitud';
     }
   });
 })();

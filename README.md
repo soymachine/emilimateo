@@ -5,8 +5,9 @@ Maqueta de una sola página (HTML, CSS y JavaScript, sin dependencias ni compila
 ```
 index.html      página
 css/styles.css  estilos
-js/main.js      galería, visor, comparador antes/después y formulario
-img/            fotos (WebP)
+js/main.js      galería, visor y formularios
+img/            fotos (WebP) y logotipo (logo.svg)
+favicon.svg     icono de la pestaña (monograma EM)
 ```
 
 Para verla en local:
@@ -17,10 +18,10 @@ python3 -m http.server 8000
 
 ## Pendiente antes de publicar
 
-- Nombre comercial y logo definitivos.
+- Confirmar el nombre: el logotipo dice «Emili Mateo» y los textos dicen «Emilio Mateo».
 - Teléfono, WhatsApp y correo reales (ahora: `600 000 000`, `info@ejemplo.es`).
 - Zona de trabajo (ahora: `[Tu ciudad]`), horario, años de experiencia y NIF.
-- Sustituir las fotos de ejemplo por fotos reales de trabajos, sobre todo de antes y después.
+- Sustituir las fotos de ejemplo por fotos reales de trabajos.
 - Opiniones reales de Google (las actuales son de ejemplo).
 - Conectar el formulario (Formspree o Netlify Forms): poner la URL en el `action` del formulario.
 - Mapa real de la zona.

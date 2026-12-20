@@ -1,19 +1,31 @@
 # Web de Emili Mateo · Carpintería metálica
 
-Maqueta de una sola página (HTML, CSS y JavaScript, sin dependencias ni compilación).
+Maqueta en tres versiones para elegir:
+
+| URL | Versión |
+|-----|---------|
+| `/v1` (y `/`) | **Taller**: antracita, aluminio y naranja (el diseño original) |
+| `/v2` | **Espectacular**: oscura y cinematográfica; la portada es una ventana corredera que se abre al bajar |
+| `/v3` | **Sencilla**: clara y minimalista, en una columna |
+
+Hecha con Vite, React, TypeScript, Tailwind CSS y componentes de [shadcn/ui](https://ui.shadcn.com)
+(desplegable, campos, casilla, botones, filtros y visor de fotos).
 
 ```
-index.html      página
-css/styles.css  estilos
-js/main.js      galería, visor y formularios
-img/            fotos (WebP) y logotipo (logo.svg)
-favicon.svg     icono de la pestaña (monograma EM)
+index.html, v1/, v2/, v3/   páginas (cada una carga su entrada de src/entries)
+src/data.ts                 textos, servicios, trabajos y opiniones (compartidos)
+src/components/             formularios, galería, logotipo, aviso de maqueta
+src/components/ui/          componentes de shadcn/ui
+src/pages/V1–V3.tsx         maquetación de cada versión
+src/styles/v1–v3.css        estilos de cada versión
+public/img/                 fotos (WebP) y logotipo
 ```
-
-Para verla en local:
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev       # desarrollo
+npm run build     # genera dist/
+npm run preview   # sirve dist/ en local
 ```
 
 ## Pendiente antes de publicar
@@ -22,7 +34,8 @@ python3 -m http.server 8000
 - Zona de trabajo (ahora: `[Tu ciudad]`), horario, años de experiencia y NIF.
 - Sustituir las fotos de ejemplo por fotos reales de trabajos.
 - Opiniones reales de Google (las actuales son de ejemplo).
-- Conectar el formulario (Formspree o Netlify Forms): poner la URL en el `action` del formulario.
+- Conectar el formulario (Formspree o similar) en `src/components/quote.tsx`.
+- Elegir una versión y borrar las otras dos.
 - Mapa real de la zona.
 - Aviso legal, política de privacidad y política de cookies.
 - Quitar la franja naranja de «Maqueta».
@@ -30,7 +43,7 @@ python3 -m http.server 8000
 ## Fotos de ejemplo
 
 Fotos de banco de imágenes de Freepik (licencia gratuita, requiere atribución), salvo
-`img/toldo.webp` e `img/toldo2.webp`, generadas con IA para la maqueta. Todas se
+`public/img/toldo.webp` y `public/img/toldo2.webp`, generadas con IA para la maqueta. Todas se
 sustituirán por fotos reales de los trabajos.
 
 ## Publicación (Firebase Hosting)
@@ -40,5 +53,5 @@ La cabecera `X-Robots-Tag: noindex` evita que Google la indexe mientras sea una 
 hay que quitarla de `firebase.json` al publicar la versión definitiva.
 
 ```bash
-firebase deploy --only hosting
+npm run build && firebase deploy --only hosting
 ```

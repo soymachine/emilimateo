@@ -1,4 +1,4 @@
-# Web de Emilio Mateo · Carpintería metálica
+# Web de Emili Mateo · Carpintería metálica
 
 Maqueta de una sola página (HTML, CSS y JavaScript, sin dependencias ni compilación).
 
@@ -18,7 +18,6 @@ python3 -m http.server 8000
 
 ## Pendiente antes de publicar
 
-- Confirmar el nombre: el logotipo dice «Emili Mateo» y los textos dicen «Emilio Mateo».
 - Teléfono, WhatsApp y correo reales (ahora: `600 000 000`, `info@ejemplo.es`).
 - Zona de trabajo (ahora: `[Tu ciudad]`), horario, años de experiencia y NIF.
 - Sustituir las fotos de ejemplo por fotos reales de trabajos.

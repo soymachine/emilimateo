@@ -1,4 +1,4 @@
-// Emilio Mateo · interacciones de la web
+// Emili Mateo · interacciones de la web
 (() => {
   // ---------- Filtros de la galería ----------
   const items = [...document.querySelectorAll('.gallery li')];

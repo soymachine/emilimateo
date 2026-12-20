@@ -1,7 +1,7 @@
 /* ==========================================================
    Versión 2 · «Espectacular»
    Oscura y cinematográfica. Un único momento de movimiento:
-   la ventana corredera de la portada que se abre al bajar.
+   la ventana de la portada que se abre al bajar.
    ========================================================== */
 
 :root {
@@ -127,16 +127,6 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
   background: linear-gradient(0deg, rgb(11 12 14 / .85) 0%, rgb(11 12 14 / .25) 55%, rgb(11 12 14 / .45) 100%);
   opacity: calc(.25 + var(--o) * .75);
 }
-/* Dos hojas de vidrio con marco de aluminio que se deslizan hacia fuera */
-.pane {
-  position: absolute; top: 24%; bottom: 24%; width: 19%;
-  border: 10px solid var(--frame); border-radius: 3px;
-  background: linear-gradient(115deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .03) 38%, rgb(255 255 255 / .1) 60%, rgb(255 255 255 / .02) 100%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
-  opacity: calc(1 - var(--o) * 1.4);
-}
-.pane--l { left: 31%; transform: translateX(calc(var(--o) * -160%)); }
-.pane--r { right: 31%; transform: translateX(calc(var(--o) * 160%)); }
 
 .hero-title { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .hero-title span {
@@ -159,26 +149,8 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
   opacity: calc(1 - var(--p) * 6);
 }
 
-/* ---------- Presupuesto rápido en banda ---------- */
-.quick-band { padding: 0 var(--pad); margin-top: -1px; position: relative; z-index: 4; }
-.quick--bar {
-  max-width: var(--max); margin: 0 auto; transform: translateY(-50%);
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: .6rem 1.2rem; align-items: end;
-  background: var(--paper); color: var(--night); border-radius: 18px; padding: 1.6rem 1.8rem;
-  box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8);
-}
-.quick--bar .quick-title { grid-column: 1; grid-row: 1; font-size: 2rem; }
-.quick--bar .quick-lead { grid-column: 1; grid-row: 2; color: #4d545b; margin: 0; align-self: start; }
-.quick--bar .field { margin: 0; grid-row: 1 / span 2; align-self: center; }
-.quick--bar [data-slot=button] { grid-row: 1 / span 2; align-self: center; margin-top: 1.4rem; width: auto !important; }
-.quick--bar .quick-alt { display: none; }
-.quick--bar [data-slot=label] { color: var(--night); }
-.quick--bar [data-slot=input], .quick--bar [data-slot=select-trigger] { background: #fff; color: var(--night); border-color: #bdb7ac; }
-.quick--bar [data-slot=input]::placeholder, .quick--bar [data-slot=select-value][data-placeholder] { color: #6b7179; }
-.quick--bar .field-error { color: #c42626; }
 
 /* ---------- Servicios: paneles apilados ---------- */
-.services { padding-top: clamp(1rem, 4vw, 3rem); }
 .panels { max-width: var(--max); margin: 0 auto; }
 .panel {
   position: sticky; top: calc(var(--hh) + 12px);
@@ -281,47 +253,39 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
 
 /* ---------- Pie ---------- */
 .site-footer {
-  border-top: 1px solid rgb(255 255 255 / .08); color: var(--dim); padding: 3rem var(--pad) 2.4rem;
+  background: var(--paper); color: #4d545b; padding: 3rem var(--pad) 2.4rem;
   display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; align-items: center; justify-content: space-between; font-size: .95rem;
 }
-.logo--footer { height: 76px; color: var(--paper); }
+.logo--footer { height: 76px; color: var(--night); }
 .site-footer p { margin: 0; }
 .site-footer nav { display: flex; gap: 1.5rem; }
-.site-footer nav a { text-decoration: none; padding: .4rem 0; }
-.site-footer nav a:hover { color: var(--orange); }
-.site-footer small { width: 100%; font-size: .82rem; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / .08); }
+.site-footer nav a { text-decoration: none; padding: .4rem 0; color: var(--night); font-weight: 600; }
+.site-footer nav a:hover { color: #c2410c; text-decoration: underline; }
+.site-footer small { width: 100%; font-size: .82rem; padding-top: 1.2rem; border-top: 1px solid rgb(11 12 14 / .15); }
 
 .mobile-bar { display: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .main-nav { display: none; }
-  .quick--bar { grid-template-columns: 1fr 1fr; transform: translateY(-30%); }
-  .quick--bar .quick-title, .quick--bar .quick-lead { grid-column: 1 / -1; grid-row: auto; }
-  .quick--bar .field { grid-row: auto; }
-  .quick--bar [data-slot=button] { grid-row: auto; grid-column: 1 / -1; margin-top: .4rem; width: 100% !important; }
   .why { grid-template-columns: 1fr; }
   .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   :root { --hh: 66px; }
-  body { font-size: 16px; padding-bottom: 64px; }
+  body { font-size: 16px; }
+  .site-footer { padding-bottom: calc(2.4rem + 64px + env(safe-area-inset-bottom)); }
   .logo { height: 42px; }
   .header-phone span { display: none; }
   .header-phone { width: 48px; padding: 0; justify-content: center; }
   .hero { height: 200svh; }
   .window { clip-path: inset(calc((1 - var(--o)) * 27%) calc((1 - var(--o)) * 12%) round calc((1 - var(--o)) * 6px)); }
-  .pane { top: 27%; bottom: 27%; width: 38%; border-width: 7px; }
-  .pane--l { left: 12%; }
-  .pane--r { right: 12%; }
   .hero-title span { font-size: clamp(2.9rem, 15vw, 4.4rem); }
   .ht-1 { top: calc(var(--hh) + 2vh); }
   .ht-2 { bottom: calc(64px + 3vh + 52px); }
   .hero-hint { display: none; }
   .hero-copy { margin-top: -6vh; }
-  .quick--bar { grid-template-columns: 1fr; transform: none; margin-top: 1.6rem; padding: 1.4rem; }
-  .quick--bar .field, .quick--bar [data-slot=button] { grid-column: 1; }
   .section-head--row { flex-direction: column; align-items: flex-start; }
   .strip-nav { display: none; }
   .gallery--strip li { height: 56vh; }

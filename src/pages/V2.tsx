@@ -4,7 +4,7 @@ import { Logo } from "@/components/Logo"
 import { MockBanner } from "@/components/MockBanner"
 import { WhatsAppIcon } from "@/components/icons"
 import { Gallery, GalleryFilters, type Filter } from "@/components/Gallery"
-import { QuickQuote, QuoteForm, QuoteProvider } from "@/components/quote"
+import { QuoteForm, QuoteProvider } from "@/components/quote"
 import { Button } from "@/components/ui/button"
 import { CONTACT, PROMISES, REVIEWS, SERVICES, type ServiceId } from "@/data"
 
@@ -81,7 +81,7 @@ export default function V2() {
       </header>
 
       <main>
-        {/* Portada: una ventana corredera que se abre al bajar */}
+        {/* Portada: una ventana que se abre al bajar */}
         <section className="hero" ref={hero} aria-labelledby="hero-h">
           <div className="hero-stage">
             <h1 id="hero-h" className="hero-title">
@@ -91,22 +91,16 @@ export default function V2() {
             <div className="window" aria-hidden>
               <img src="/img/hero.webp" alt="" width={2000} height={1335} fetchPriority="high" />
               <div className="window-shade" />
-              <div className="pane pane--l" />
-              <div className="pane pane--r" />
             </div>
             <div className="hero-copy">
               <p className="hero-lead">Ventanas y puertas de aluminio, PVC y hierro a medida en [Tu ciudad]. Mido, fabrico e instalo yo mismo. También toldos, mamparas y verjas.</p>
               <div className="hero-cta">
-                <Button asChild size="lg"><a href="#presupuesto">Pedir presupuesto <ArrowRight data-icon="inline-end" /></a></Button>
+                <Button asChild size="lg"><a href="#contacto">Pedir presupuesto <ArrowRight data-icon="inline-end" /></a></Button>
                 <a className="hero-call" href={CONTACT.phoneHref}><Phone aria-hidden className="icon" /> {CONTACT.phone}</a>
               </div>
             </div>
             <p className="hero-hint" aria-hidden><ArrowDown className="icon" /> Baja para abrir</p>
           </div>
-        </section>
-
-        <section className="quick-band" id="presupuesto" aria-label="Presupuesto rápido">
-          <QuickQuote className="quick--bar" title="Presupuesto en un minuto" lead="Elige el trabajo, deja tu teléfono y te llamo hoy." cta="Quiero que me llames" />
         </section>
 
         {/* Servicios: paneles a pantalla completa que se apilan */}
@@ -229,7 +223,7 @@ export default function V2() {
       <nav className="mobile-bar" aria-label="Contacto rápido">
         <a href={CONTACT.phoneHref} className="mb-call"><Phone aria-hidden className="icon" />Llamar</a>
         <a href={CONTACT.whatsapp} className="mb-wa" target="_blank" rel="noopener"><WhatsAppIcon className="icon" />WhatsApp</a>
-        <a href="#presupuesto" className="mb-quote">Presupuesto</a>
+        <a href="#contacto" className="mb-quote">Presupuesto</a>
       </nav>
     </QuoteProvider>
   )

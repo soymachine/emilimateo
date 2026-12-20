@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowDown, ArrowLeft, ArrowRight, Clock, Mail, MapPin, Phone, Star } from "lucide-react"
+import { ArrowLeft, ArrowRight, Clock, Mail, MapPin, Phone, Star } from "lucide-react"
 import { Logo } from "@/components/Logo"
 import { MockBanner } from "@/components/MockBanner"
 import { WhatsAppIcon } from "@/components/icons"
@@ -45,6 +45,18 @@ export default function V2() {
   const [solid, setSolid] = useState(false)
   const hero = useScrollProgress<HTMLElement>()
   const strip = useRef<HTMLDivElement>(null)
+
+  // La franja de «Maqueta» empuja la portada hacia abajo al cargar: se guarda su
+  // altura para que el texto de debajo de la imagen no quede fuera de la pantalla.
+  useEffect(() => {
+    const banner = document.querySelector<HTMLElement>(".mock-banner")
+    if (!banner) return
+    const set = () => document.documentElement.style.setProperty("--bh", `${banner.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(banner)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setSolid(scrollY > innerHeight * 0.9)
@@ -99,7 +111,6 @@ export default function V2() {
                 <a className="hero-call" href={CONTACT.phoneHref}><Phone aria-hidden className="icon" /> {CONTACT.phone}</a>
               </div>
             </div>
-            <p className="hero-hint" aria-hidden><ArrowDown className="icon" /> Baja para abrir</p>
           </div>
         </section>
 

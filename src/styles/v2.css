@@ -111,12 +111,14 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
   --p: 0;
   --o: min(1, calc(var(--p) / .55));                       /* apertura 0 → 1 */
   --c: clamp(0, calc((var(--p) - .5) / .3), 1);            /* texto 0 → 1 */
+  --ey: max(24%, calc(var(--hh) + 84px), calc(var(--safe-b) + var(--bh, 0px) + var(--gap) + 3rem)); --ex: 31%;                                 /* márgenes de la imagen cerrada */
+  --gap: 14px; --safe-b: 24px;
   padding: 0; height: 230svh; margin-top: calc(-1 * var(--hh));
 }
 .hero-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; background: var(--night); }
 .window {
   position: absolute; inset: 0;
-  clip-path: inset(calc((1 - var(--o)) * 24%) calc((1 - var(--o)) * 31%) round calc((1 - var(--o)) * 6px));
+  clip-path: inset(calc((1 - var(--o)) * var(--ey)) calc((1 - var(--o)) * var(--ex)) round calc((1 - var(--o)) * 6px));
 }
 .window img {
   width: 100%; height: 100%; object-fit: cover;
@@ -128,13 +130,22 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
   opacity: calc(.25 + var(--o) * .75);
 }
 
+/* Los dos textos van pegados al borde de arriba y de abajo de la imagen,
+   sea cual sea la altura de la ventana del navegador. Al abrirse la imagen
+   se quedan dentro de la pantalla (bajo la cabecera / sobre la barra móvil). */
 .hero-title { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .hero-title span {
   position: absolute; left: 0; right: 0; text-align: center;
-  font-size: clamp(3.2rem, 10vw, 7.2rem); line-height: .85; letter-spacing: -.01em;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1; letter-spacing: .01em;
 }
-.ht-1 { top: calc(var(--hh) + 1vh); transform: translateY(calc((1 - var(--o)) * 0px)); }
-.ht-2 { bottom: 4vh; color: var(--orange); }
+.ht-1 {
+  top: max(calc(var(--hh) + var(--gap) + 1em), calc((1 - var(--o)) * var(--ey) - var(--gap)));
+  transform: translateY(-100%);
+}
+.ht-2 {
+  top: min(calc(100% - var(--safe-b) - 1em), calc(100% - (1 - var(--o)) * var(--ey) + var(--gap)));
+  color: var(--orange);
+}
 .hero-copy {
   position: relative; z-index: 3; max-width: 40rem; padding: 0 var(--pad); text-align: center;
   opacity: var(--c); transform: translateY(calc((1 - var(--c)) * 30px));
@@ -143,11 +154,6 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; justify-content: center; align-items: center; }
 .hero-call { display: inline-flex; align-items: center; gap: .5rem; font: 800 1.5rem/1 var(--display); letter-spacing: .03em; text-decoration: none; font-variant-numeric: tabular-nums; }
 .hero-call:hover { color: var(--orange); }
-.hero-hint {
-  position: absolute; z-index: 3; bottom: calc(24% - 2.6rem); left: 0; right: 0; text-align: center; margin: 0;
-  display: flex; gap: .4rem; justify-content: center; align-items: center; font-weight: 600; font-size: .9rem; color: var(--dim);
-  opacity: calc(1 - var(--p) * 6);
-}
 
 
 /* ---------- Servicios: paneles apilados ---------- */
@@ -280,11 +286,8 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
   .header-phone span { display: none; }
   .header-phone { width: 48px; padding: 0; justify-content: center; }
   .hero { height: 200svh; }
-  .window { clip-path: inset(calc((1 - var(--o)) * 27%) calc((1 - var(--o)) * 12%) round calc((1 - var(--o)) * 6px)); }
-  .hero-title span { font-size: clamp(2.9rem, 15vw, 4.4rem); }
-  .ht-1 { top: calc(var(--hh) + 2vh); }
-  .ht-2 { bottom: calc(64px + 3vh + 52px); }
-  .hero-hint { display: none; }
+  .hero { --ey: max(27%, calc(var(--hh) + 64px), calc(var(--safe-b) + var(--bh, 0px) + var(--gap) + 2.2rem)); --ex: 10%; --gap: 12px; --safe-b: calc(64px + 16px + env(safe-area-inset-bottom)); }
+  .hero-title span { font-size: clamp(1.5rem, 7vw, 2rem); }
   .hero-copy { margin-top: -6vh; }
   .section-head--row { flex-direction: column; align-items: flex-start; }
   .strip-nav { display: none; }
